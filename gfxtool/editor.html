@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics Editor</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div class="editor-container">
+        <h1>Graphics Editor</h1>
+        <div class="controls">
+            <label for="sprite-select">Select Sprite:</label>
+            <select id="sprite-select"></select>
+            <label for="copy-from-select">Copy From:</label>
+            <select id="copy-from-select"></select>
+            <button id="paste-btn">Paste</button>
+        </div>
+        <div class="color-controls">
+            <div class="color-selection">
+                <span>Drawing Colors:</span>
+                <button id="color1-btn" class="color-btn active" data-color="1">Color 1</button>
+                <button id="color2-btn" class="color-btn" data-color="2">Black</button>
+                <span class="instruction">Left click: selected color | Right click: transparent</span>
+            </div>
+        </div>
+        <div id="grid-container"></div>
+        <div class="buttons">
+            <button id="mirror-horizontal-btn">Mirror Horizontal</button>
+            <button id="mirror-vertical-btn">Mirror Vertical</button>
+            <button id="rotate-clockwise-btn">Rotate Clockwise</button>
+            <button id="rotate-anticlockwise-btn">Rotate Anti-Clockwise</button>
+            <button id="generate-btn">Generate Updated graphics.js</button>
+        </div>
+        <textarea id="export-output" readonly></textarea>
+    </div>
+    <script src="../graphics.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

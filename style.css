@@ -1,0 +1,228 @@
+body {
+    background-color: #000080; /* Dark blue background, common on ZX Spectrum */
+    color: #FFFFFF; /* White text */
+    font-family: 'monospace', sans-serif; /* Simple monospace font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Prevent scrollbars */
+}
+
+.game-container {
+    background-color: #000000; /* Black game area background */
+    border: 2px solid #00FFFF; /* Cyan border, common ZX Spectrum color */
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px #00FFFF; /* Glow effect */
+}
+
+h1 {
+    color: #FF00FF; /* Magenta title */
+    text-shadow: 2px 2px #000000;
+    margin: 0;
+    flex-grow: 1; /* Allow title to take up available space */
+    text-align: left; /* Align text to the left */
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 0 10px; /* Add some horizontal padding */
+    margin-bottom: 10px; /* Space below header */
+}
+
+canvas {
+    background-color: #000000; /* Black canvas background */
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #00FFFF; /* Cyan border for canvas */
+}
+
+.score-board {
+    font-size: 1.2em;
+    color: #00FF00; /* Green for score */
+    flex-shrink: 0; /* Prevent score from shrinking */
+}
+
+.instructions {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #FFFF00; /* Yellow for instructions */
+}
+
+.instructions p {
+    margin: 5px 0;
+}
+
+#gameMessageOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top */
+}
+
+#gameMessageOverlay.hidden {
+    display: none;
+}
+
+.game-message-box {
+    background-color: #000000; /* Black background */
+    border: 2px solid #00FFFF; /* Cyan border */
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px #00FFFF;
+}
+
+#gameMessageText {
+    color: #FF00FF; /* Magenta for messages */
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+#playAgainButton {
+    background-color: #00FF00; /* Green button */
+    color: #000000; /* Black text */
+    border: 2px solid #00CD00;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#playAgainButton:hover {
+    background-color: #00CD00;
+}
+
+/* Mobile-friendly styles */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        padding: 0; /* Remove padding */
+        margin: 0; /* Ensure no margin */
+        overflow-y: hidden; /* Prevent vertical scrolling */
+        justify-content: flex-start; /* Start from top instead of center */
+        align-items: center;
+        height: 100vh; /* Use fixed viewport height */
+    }
+    
+    .game-container {
+        width: 100%;
+        max-width: 100vw;
+        padding: 5px;
+        margin-top: 0; /* Remove top margin */
+    }
+    
+    canvas {
+        max-width: 100%;
+        height: auto;
+        touch-action: none; /* Prevent default touch actions like zoom/scroll */
+    }
+
+    .header {
+        width: 100%;
+        flex-wrap: nowrap;
+        text-align: left;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+        margin: 0;
+        text-align: left;
+    }
+    
+    .score-board {
+        font-size: 1em;
+        margin: 0;
+        text-align: right;
+        flex-shrink: 0; /* Prevent shrinking */
+    }
+    
+    .instructions {
+        font-size: 0.8em;
+        margin: 10px 0;
+    }
+    
+    #gameMessageText {
+        font-size: 1.5em;
+    }
+    
+    #playAgainButton {
+        font-size: 1em;
+        padding: 15px 25px; /* Bigger touch target */
+        min-height: 44px; /* Minimum recommended touch target size */
+    }
+}
+
+/* Mobile directional controls */
+.mobile-controls {
+    display: none; /* Hidden by default */
+    margin-top: 10px;
+    padding: 10px;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.dpad-middle {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.dpad-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #000080;
+    border: 2px solid #00FFFF;
+    color: #00FFFF;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+    touch-action: manipulation; /* Improve touch responsiveness */
+    user-select: none;
+}
+
+.dpad-btn:active {
+    background-color: #00FFFF;
+    color: #000080;
+    transform: scale(0.95);
+}
+
+.dpad-stop {
+    font-size: 16px;
+}
+
+/* Show mobile controls only on mobile devices */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: block;
+    }
+}
+
+/* Extra styles for touch devices */
+* {
+    box-sizing: border-box;
+    -webkit-touch-callout: none; /* Disable callout on iOS */
+    -webkit-user-select: none; /* Disable text selection */
+    -webkit-tap-highlight-color: transparent; /* Remove tap highlight */
+    user-select: none;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Snake Pit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>Snake Pit</h1>
+            <div class="score-board">
+                Score: <span id="score">0</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div class="instructions">
+            <p>Use arrow keys or swipe to move.</p>
+            <p>Swipe same direction twice to stop.</p>
+            <p>Eat all eggs to start eating snakes!</p>
+        </div>
+        
+        <!-- Mobile directional controls -->
+        <div class="mobile-controls">
+            <div class="dpad">
+                <button class="dpad-btn dpad-up" data-direction="up">↑</button>
+                <div class="dpad-middle">
+                    <button class="dpad-btn dpad-left" data-direction="left">←</button>
+                    <button class="dpad-btn dpad-stop" data-direction="stop">⏹</button>
+                    <button class="dpad-btn dpad-right" data-direction="right">→</button>
+                </div>
+                <button class="dpad-btn dpad-down" data-direction="down">↓</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameMessageOverlay" class="hidden">
+        <div class="game-message-box">
+            <h2 id="gameMessageText"></h2>
+            <button id="playAgainButton">Play Again</button>
+        </div>
+    </div>
+
+    <script src="graphics.js"></script>
+    <script src="game.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('Service Worker registered:', registration);
+            })
+            .catch(error => {
+              console.log('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+</body>
+</html>
