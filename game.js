@@ -43,6 +43,7 @@ let gamePhase = 'egg_eating'; // 'egg_eating' or 'snake_eating'
 let gameRunning = true;
 let currentEatingSnake = null;
 let eatingAnimationIndex = 0; // To track which segment is being eaten
+let tick = 0;
 
 // Input State
 let keydownTimes = {
@@ -112,6 +113,7 @@ function initGame() {
     gameRunning = true;
     currentEatingSnake = null;
     eatingAnimationIndex = 0;
+    tick = 0;
 
     // Ensure overlay is hidden when a new game starts
     if (gameMessageOverlay) { // Check if element exists (important for first load)
@@ -183,7 +185,8 @@ function initPlayer() {
         dy: 0, // direction y
         next_dx: 0, // next direction x
         next_dy: 0, // next direction y
-        color: COLORS.BRIGHT_YELLOW
+        color: COLORS.BRIGHT_YELLOW,
+        sprite: SPRITES.PLAYER
     };
 }
 
@@ -267,6 +270,8 @@ function gameLoop() {
 
 // Update Game State
 function update() {
+    tick++;
+    player.sprite = (tick % 2 === 0) ? SPRITES.PLAYER : SPRITES.PLAYER_2;
     // --- Handle Input ---
     handlePlayerInput();
 
@@ -534,7 +539,7 @@ function drawEgg(x, y) {
 function drawPlayer() {
     const x = player.x * CELL_SIZE;
     const y = player.y * CELL_SIZE;
-    SPRITES.drawPixelSprite(ctx, x, y, SPRITES.PLAYER, player.color);
+    SPRITES.drawPixelSprite(ctx, x, y, player.sprite, player.color);
 }
 
 function drawSnake(snake) {
